@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#100A1C" />
+  <title>Tabunganku – Catatan Menabung Bulanan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ IKON (SVG sprite) ============ -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-in" viewBox="0 0 24 24"><path d="M17 7 7 17M17 17H7V7"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 9.9a3 3 0 1 0 4.2 4.2"/><path d="M10.7 5.1A10.4 10.4 0 0 1 12 5c7 0 10 7 10 7a13 13 0 0 1-1.7 2.7"/><path d="M6.6 6.6A13.5 13.5 0 0 0 2 12s3 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M10 5a2 2 0 0 0-1.3.5l-6.4 5.8a1 1 0 0 0 0 1.4l6.4 5.8A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z"/><path d="m12 9 6 6M18 9l-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/></symbol>
+  </svg>
+
+  <div class="app" id="app">
+
+    <!-- ================= BERANDA ================= -->
+    <main class="screen" id="screen-home" data-screen="home">
+      <section class="hero">
+        <header class="topbar">
+          <div class="profile">
+            <div class="avatar" data-avatar>P</div>
+            <div>
+              <p class="profile-name" data-name>Penabung</p>
+              <p class="profile-sub" id="greeting">Selamat datang</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn" data-go="target" aria-label="Target"><svg class="ic"><use href="#i-trophy"/></svg></button>
+            <button class="icon-btn" id="bellBtn" aria-label="Pengingat"><svg class="ic"><use href="#i-bell"/></svg><span class="dot" id="bellDot"></span></button>
+            <button class="icon-btn" id="themeBtn" data-act="toggle-theme" aria-label="Aktifkan mode siang" title="Aktifkan mode siang"><svg class="ic"><use id="themeUse" href="#i-sun"/></svg></button>
+          </div>
+        </header>
+
+        <div class="balance-card">
+          <div class="row-between">
+            <span class="label">Total Tabungan</span>
+            <button class="more-btn" data-go="stats" aria-label="Lihat statistik"><svg class="ic"><use href="#i-more"/></svg></button>
+          </div>
+          <div class="balance-row">
+            <h1 class="balance" id="balance">Rp 0</h1>
+            <button class="eye-btn" id="eyeBtn" aria-label="Sembunyikan atau tampilkan saldo"><svg class="ic"><use id="eyeUse" href="#i-eye"/></svg></button>
+          </div>
+          <div class="trend"><span class="badge" id="trendBadge">↑ 0%</span><span id="trendText">bulan ini</span></div>
+          <div class="actions">
+            <button class="action" data-add="in"><span class="action-ic"><svg class="ic"><use href="#i-in"/></svg></span>Setor</button>
+            <button class="action" data-add="out"><span class="action-ic"><svg class="ic"><use href="#i-out"/></svg></span>Tarik</button>
+            <button class="action" data-go="target"><span class="action-ic"><svg class="ic"><use href="#i-target"/></svg></span>Target</button>
+            <button class="action" data-go="stats"><span class="action-ic"><svg class="ic"><use href="#i-chart"/></svg></span>Statistik</button>
+          </div>
+        </div>
+        <button class="hero-tab" data-go="history" aria-label="Buka riwayat"><svg class="ic"><use href="#i-chevron-down"/></svg></button>
+      </section>
+
+      <section class="content">
+        <div class="section-head">
+          <h3>Tabungan per Bulan</h3>
+          <button class="pill-link" data-go="history">Lihat semua <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <div class="month-scroll" id="monthPills"></div>
+
+        <div class="target-mini" id="targetMini" data-go="target" role="button" tabindex="0"></div>
+
+        <div class="section-head">
+          <h3>Transaksi Terakhir</h3>
+          <button class="pill-link" data-go="history">Lihat semua <svg class="ic"><use href="#i-chevron-right"/></svg></button>
+        </div>
+        <div class="tx-list" id="recentList"></div>
+      </section>
+    </main>
+
+    <!-- ================= STATISTIK ================= -->
+    <main class="screen" id="screen-stats" data-screen="stats">
+      <section class="hero">
+        <header class="topbar">
+          <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title">Statistik</h2>
+          <select class="year-select" data-year aria-label="Pilih tahun"></select>
+        </header>
+        <div class="summary-card">
+          <span class="label">Tabungan bersih <span data-year-label></span></span>
+          <h2 class="summary-amount" id="statNet">Rp 0</h2>
+          <div class="summary-split">
+            <div><small>Total setor</small><b id="statIn">Rp 0</b></div>
+            <div><small>Total tarik</small><b id="statOut">Rp 0</b></div>
+          </div>
+        </div>
+      </section>
+      <section class="content">
+        <div class="section-head"><h3>Grafik Bulanan</h3><span class="hint">Ketuk batang untuk detail</span></div>
+        <div class="chart-card">
+          <div class="chart" id="chart"></div>
+          <div class="chart-detail" id="chartDetail"></div>
+        </div>
+        <div class="stat-grid" id="statGrid"></div>
+      </section>
+    </main>
+
+    <!-- ================= CATAT (SETOR / TARIK) ================= -->
+    <main class="screen" id="screen-add" data-screen="add" data-nonav>
+      <section class="hero">
+        <header class="topbar">
+          <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title" id="addTitle">Setor Tabungan</h2>
+          <button class="icon-btn" id="dateBtn" aria-label="Pilih tanggal"><svg class="ic"><use href="#i-calendar"/></svg></button>
+        </header>
+        <div class="from-card">
+          <span class="label">Jenis transaksi</span>
+          <div class="segmented two" id="typeSeg">
+            <button class="seg active" data-type="in">Setor</button>
+            <button class="seg" data-type="out">Tarik</button>
+          </div>
+          <div class="from-row">
+            <div class="avatar sm" data-avatar>P</div>
+            <div><small>Saldo tabungan</small><p data-name>Penabung</p></div>
+            <span class="pill-dark" id="addBalance">Rp 0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="add-body">
+        <div class="amount-display" id="amountDisplay">
+          <span class="cur">Rp</span><span id="amountText">0</span><span class="caret"></span>
+        </div>
+        <p class="amount-hint" id="amountHint">Masukkan nominal setoran</p>
+
+        <div class="add-fields">
+          <input class="field" type="date" id="addDate" aria-label="Tanggal" />
+          <input class="field" type="text" id="addNote" maxlength="60" placeholder="Catatan (opsional)" />
+        </div>
+
+        <div class="chips">
+          <button class="chip" data-quick="50000">+50rb</button>
+          <button class="chip" data-quick="100000">+100rb</button>
+          <button class="chip" data-quick="250000">+250rb</button>
+          <button class="chip" data-quick="500000">+500rb</button>
+          <button class="chip" data-quick="1000000">+1jt</button>
+        </div>
+
+        <div class="keypad" id="keypad">
+          <button class="key" data-key="1">1</button>
+          <button class="key" data-key="2">2</button>
+          <button class="key" data-key="3">3</button>
+          <button class="key" data-key="4">4</button>
+          <button class="key" data-key="5">5</button>
+          <button class="key" data-key="6">6</button>
+          <button class="key" data-key="7">7</button>
+          <button class="key" data-key="8">8</button>
+          <button class="key" data-key="9">9</button>
+          <button class="key sm" data-key="000">000</button>
+          <button class="key" data-key="0">0</button>
+          <button class="key" data-key="del" aria-label="Hapus angka"><svg class="ic"><use href="#i-backspace"/></svg></button>
+        </div>
+      </section>
+
+      <button class="hold-btn" id="holdBtn">
+        <span class="hold-track"><span class="hold-fill"></span></span>
+        <span id="holdLabel">Tahan untuk Simpan</span>
+      </button>
+    </main>
+
+    <!-- ================= RIWAYAT ================= -->
+    <main class="screen" id="screen-history" data-screen="history">
+      <section class="hero">
+        <header class="topbar">
+          <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title">Riwayat</h2>
+          <select class="year-select" data-year aria-label="Pilih tahun"></select>
+        </header>
+        <div class="summary-card">
+          <div class="row-between">
+            <span class="label">Catatan tahun <span data-year-label></span></span>
+            <span class="chip-dark" id="histCount">0 transaksi</span>
+          </div>
+          <div class="segmented" id="filterTabs">
+            <button class="seg active" data-filter="all">Semua</button>
+            <button class="seg" data-filter="in">Setor</button>
+            <button class="seg" data-filter="out">Tarik</button>
+          </div>
+        </div>
+      </section>
+      <section class="content">
+        <div id="monthGroups"></div>
+      </section>
+    </main>
+
+    <!-- ================= TARGET ================= -->
+    <main class="screen" id="screen-target" data-screen="target">
+      <section class="hero">
+        <header class="topbar">
+          <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-back"/></svg></button>
+          <h2 class="topbar-title">Target</h2>
+          <button class="icon-btn" data-act="edit-target" aria-label="Ubah target"><svg class="ic"><use href="#i-edit"/></svg></button>
+        </header>
+        <div class="card-stack"><div class="goal-card" id="goalCard"></div></div>
+      </section>
+
+      <section class="content">
+        <div class="plan-row" id="planRow"></div>
+        <p class="plan-note" id="planNote"></p>
+
+        <h3 class="section-title">Aksi Cepat</h3>
+        <div class="quick-grid">
+          <button class="quick" data-add="in"><span class="quick-ic"><svg class="ic"><use href="#i-in"/></svg></span>Setor</button>
+          <button class="quick" data-add="out"><span class="quick-ic"><svg class="ic"><use href="#i-out"/></svg></span>Tarik</button>
+          <button class="quick" data-act="edit-target"><span class="quick-ic"><svg class="ic"><use href="#i-target"/></svg></span>Ubah Target</button>
+          <button class="quick" data-act="edit-name"><span class="quick-ic"><svg class="ic"><use href="#i-user"/></svg></span>Profil</button>
+          <button class="quick" data-act="export-csv"><span class="quick-ic"><svg class="ic"><use href="#i-file"/></svg></span>Export CSV</button>
+          <button class="quick" data-act="backup"><span class="quick-ic"><svg class="ic"><use href="#i-download"/></svg></span>Backup</button>
+          <button class="quick" data-act="restore"><span class="quick-ic"><svg class="ic"><use href="#i-upload"/></svg></span>Restore</button>
+          <button class="quick danger" data-act="reset"><span class="quick-ic"><svg class="ic"><use href="#i-trash"/></svg></span>Hapus Data</button>
+        </div>
+
+        <h3 class="section-title">Pencapaian</h3>
+        <div class="milestones" id="milestones"></div>
+      </section>
+    </main>
+
+    <!-- ================= NAVIGASI BAWAH ================= -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-go="home"><svg class="ic"><use href="#i-home"/></svg><span>Beranda</span></button>
+      <button class="nav-item" data-go="stats"><svg class="ic"><use href="#i-chart"/></svg><span>Statistik</span></button>
+      <button class="nav-fab" data-add="in" aria-label="Catat tabungan"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button class="nav-item" data-go="history"><svg class="ic"><use href="#i-history"/></svg><span>Riwayat</span></button>
+      <button class="nav-item" data-go="target"><svg class="ic"><use href="#i-target"/></svg><span>Target</span></button>
+    </nav>
+
+    <!-- ================= BOTTOM SHEET ================= -->
+    <div class="sheet-backdrop" id="sheet" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet-handle"></div>
+        <h3 id="sheetTitle">Judul</h3>
+        <form id="sheetForm" autocomplete="off"></form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="fileInput" accept="application/json,.json" hidden />
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
